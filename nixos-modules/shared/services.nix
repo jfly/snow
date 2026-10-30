@@ -62,6 +62,14 @@ in
     Only enable this on the machine hosting the OAuth provider (Kanidm).
   '';
 
+  options.snow.reverseProxy = lib.mkOption {
+    type = lib.types.enum [
+      "nginx"
+      "caddy"
+    ];
+    default = "nginx";
+  };
+
   options.snow.servicesOnThisMachine = {
     all = lib.mkOption {
       type = lib.types.listOf lib.types.anything;
@@ -109,18 +117,25 @@ in
         local@{ name, ... }:
         {
           options = {
-            # TODO: rework these 3 options. Perhaps a `hosted = {...}`
+            # TODO: rework these options. Perhaps a `hosted = {...}`
             # submodule that's set only on the machine actually hosting the
             # service? That would simplify the logic for `hostedHere`.
             hostedHere = lib.mkOption {
               type = lib.types.bool;
-              default = local.config.proxyPass != null || local.config.nginxExtraConfig != null;
+              default =
+                local.config.proxyPass != null
+                || local.config.nginxExtraConfig != null
+                || local.config.caddyExtraConfig != null;
             };
             proxyPass = lib.mkOption {
               type = lib.types.nullOr lib.types.str;
               default = null;
             };
             nginxExtraConfig = lib.mkOption {
+              type = lib.types.nullOr lib.types.lines;
+              default = null;
+            };
+            caddyExtraConfig = lib.mkOption {
               type = lib.types.nullOr lib.types.lines;
               default = null;
             };
@@ -213,33 +228,110 @@ in
   };
 
   config = {
-    services.nginx = lib.mkIf (builtins.length config.snow.servicesOnThisMachine.all > 0) {
-      enable = true;
-      recommendedProxySettings = true;
+    assertions = [
+      (
+        let
+          servicesWithNginxExtraConfig = lib.filter (
+            service: service.nginxExtraConfig != null
+          ) config.snow.servicesOnThisMachine.all;
+        in
+        {
+          assertion = config.snow.reverseProxy != "nginx" -> lib.length servicesWithNginxExtraConfig == 0;
+          message = ''
+            When `config.snow.reverseProxy` is not nginx (it's ${config.snow.reverseProxy}), then you must not specify `nginxExtraConfig` for any service.
 
-      virtualHosts = lib.mkMerge (
-        map (
-          service:
-          let
-            httpsOnly = !(isLanService service);
-          in
-          {
-            ${service.fqdn} = {
-              enableACME = httpsOnly;
-              forceSSL = httpsOnly;
+            Found the following problematic services:
+            ${builtins.toJSON servicesWithNginxExtraConfig}
+          '';
+        }
+      )
+      (
+        let
+          servicesWithCaddyExtraConfig = lib.filter (
+            service: service.caddyExtraConfig != null
+          ) config.snow.servicesOnThisMachine.all;
+        in
+        {
+          assertion = config.snow.reverseProxy != "caddy" -> lib.length servicesWithCaddyExtraConfig == 0;
+          message = ''
+            When `config.snow.reverseProxy` is not caddy (it's ${config.snow.reverseProxy}), then you must not specify `caddyExtraConfig` for any service.
 
-              listenAddresses = listenAddressesByParentDomain.${service.parentDomain};
+            Found the following problematic services:
+            ${builtins.toJSON servicesWithCaddyExtraConfig}
+          '';
+        }
+      )
+    ];
 
-              locations."/" = {
-                proxyPass = service.proxyPass;
-                proxyWebsockets = true;
-                extraConfig = lib.mkIf (service.nginxExtraConfig != null) service.nginxExtraConfig;
-              };
-            };
-          }
-        ) config.snow.servicesOnThisMachine.all
-      );
-    };
+    services.caddy =
+      lib.mkIf
+        (config.snow.reverseProxy == "caddy" && builtins.length config.snow.servicesOnThisMachine.all > 0)
+        {
+          enable = true;
+
+          virtualHosts = lib.mkMerge (
+            map (
+              service:
+              # <<< let
+              # <<<   httpsOnly = !(isLanService service);
+              # <<< in
+              {
+                ${service.fqdn} = {
+                  # <<< enableACME = httpsOnly;
+                  # <<< forceSSL = httpsOnly;
+
+                  listenAddresses = listenAddressesByParentDomain.${service.parentDomain};
+                  extraConfig =
+                    (lib.optionalString (service.proxyPass != null) ''
+                      reverse_proxy ${service.proxyPass}
+                    '')
+                    + lib.optionalString (service.caddyExtraConfig != null) service.caddyExtraConfig;
+                };
+              }) config.snow.servicesOnThisMachine.all
+          );
+        };
+
+    services.nginx =
+      lib.mkIf
+        (config.snow.reverseProxy == "nginx" && builtins.length config.snow.servicesOnThisMachine.all > 0)
+        {
+          enable = true;
+          recommendedProxySettings = true;
+
+          virtualHosts = lib.mkMerge (
+            map (
+              service:
+              let
+                httpsOnly = !(isLanService service);
+              in
+              {
+                ${service.fqdn} = {
+                  enableACME = httpsOnly;
+                  forceSSL = httpsOnly;
+
+                  listenAddresses = listenAddressesByParentDomain.${service.parentDomain};
+
+                  locations."/" = {
+                    proxyPass = service.proxyPass;
+                    proxyWebsockets = true;
+                    extraConfig = lib.mkIf (service.nginxExtraConfig != null) service.nginxExtraConfig;
+                  };
+                };
+              }
+            ) config.snow.servicesOnThisMachine.all
+          );
+        };
+
+    systemd.services.nginx = lib.mkIf (config.snow.reverseProxy == "nginx") (
+      let
+        overlayDeviceService = "sys-subsystem-net-devices-${config.snow.subnets.overlay.interface}.device";
+      in
+      {
+        # Ensure nginx doesn't start up until we're connected to the overlay network.
+        after = [ overlayDeviceService ];
+        requires = [ overlayDeviceService ];
+      }
+    );
 
     networking.firewall.interfaces.${config.snow.subnets.overlay.interface}.allowedTCPPorts =
       lib.mkIf (builtins.length config.snow.servicesOnThisMachine.private > 0)
@@ -264,28 +356,20 @@ in
           443
         ];
 
-    systemd.services.nginx =
-      let
-        overlayDeviceService = "sys-subsystem-net-devices-${config.snow.subnets.overlay.interface}.device";
-      in
-      {
-        # Ensure nginx doesn't start up until we're connected to the overlay network.
-        after = [ overlayDeviceService ];
-        requires = [ overlayDeviceService ];
-      };
-
     # Our step-ca module (used by every machine in the cluster) defaults to
     # querying our self-hosted step-ca for certs. However, that ACME server is
     # only able to generate certs for our "fake" overlay domain. For "real"
     # domain names, we still need to talk to Let's Encrypt.
     # TODO: investigate what would be involved in configuring ACME server globs/regexes.
-    security.acme.certs = lib.mkMerge (
-      map (service: {
-        ${service.fqdn} = {
-          server = "https://acme-v02.api.letsencrypt.org/directory";
-          renewInterval = "daily";
-        };
-      }) config.snow.servicesOnThisMachine.public
+    security.acme.certs = lib.mkIf (config.snow.reverseProxy == "nginx") (
+      lib.mkMerge (
+        map (service: {
+          ${service.fqdn} = {
+            server = "https://acme-v02.api.letsencrypt.org/directory";
+            renewInterval = "daily";
+          };
+        }) config.snow.servicesOnThisMachine.public
+      )
     );
 
     networking.extraHosts = lib.concatStringsSep "\n" (

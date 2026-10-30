@@ -10,6 +10,7 @@
     ./mail.nix
     ./zrepl.nix
     ./speedtest.nix
+    ./static-sites.nix
   ];
 
   networking.hostName = "doli";

@@ -16,7 +16,6 @@ in
     flake.nixosModules.step-ca
     flake.nixosModules.backup
     flake.nixosModules.monitoring
-    flake.nixosModules.nginx
     flake.nixosModules.maintenance
     ./services.nix
   ];
@@ -119,10 +118,16 @@ in
       settings.state-version.enable = true;
     };
 
-    snow.services.${config.networking.hostName}.nginxExtraConfig = ''
-      add_header Content-Type text/plain;
-      return 200 "Welcome to ${config.snow.services.${config.networking.hostName}.fqdn}!";
-    '';
+    snow.services.${config.networking.hostName} = {
+      nginxExtraConfig = lib.mkIf (config.snow.reverseProxy == "nginx") ''
+        add_header Content-Type text/plain;
+        return 200 "Welcome to ${config.snow.services.${config.networking.hostName}.fqdn}!";
+      '';
+
+      caddyExtraConfig = lib.mkIf (config.snow.reverseProxy == "caddy") ''
+        respond "Welcome to ${config.snow.services.${config.networking.hostName}.fqdn}!";
+      '';
+    };
 
     nix.package = pkgs.nixVersions.latest;
 

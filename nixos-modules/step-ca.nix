@@ -64,6 +64,16 @@ in
       };
     };
 
+    services.caddy.extraConfig = lib.mkIf (config.snow.reverseProxy == "caddy") ''
+      *.m {
+        tls {
+          issuer acme {
+            dir https://${domain.fqdn}/acme/acme/directory
+          }
+        }
+      }
+    '';
+
     clan.core.vars.generators.step-root-ca = {
       share = true;
 
