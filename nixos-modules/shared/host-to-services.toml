@@ -37,6 +37,7 @@ fflewddur = [
     "irc.m",
     "jellyfin.m",
     "manman.m",
+    "matterjs.m",
     "media.m",
     "miniflux.m",
     "mqtt.m",

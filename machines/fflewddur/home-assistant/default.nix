@@ -13,6 +13,7 @@ in
     ./zigbee2mqtt.nix
     ./prometheus.nix
     ./thermostat.nix
+    ./matterjs-server.nix
   ];
 
   # Home Assistant doesn't honor the system certificate bundle:
@@ -38,8 +39,12 @@ in
       "enphase_envoy"
       "esphome"
       "dlna_dmr"
-      # Notifications that actually work.
-      "ntfy"
+      "ntfy" # Notifications that actually work.
+
+      # Components needed for Matter over Thread.
+      "smlight" # Not strictly necessary, but gives some control over the SMLIGHT SLZB.
+      "thread"
+      "otbr" # This is confusing: we're running OTBR on the SLZB, this integration just allows connecting to it.
     ];
     customComponents = with pkgs.home-assistant-custom-components; [
       opensprinkler

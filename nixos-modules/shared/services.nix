@@ -380,6 +380,7 @@ in
           oauth2OidcIssuer = { clientId }: "/oauth2/openid/${clientId}";
         };
       };
+      matterjs = { };
       manman = { };
       media = { };
       miniflux = {
