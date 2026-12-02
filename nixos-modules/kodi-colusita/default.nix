@@ -67,20 +67,22 @@ let
 
           # Strange: sometimes peripherals.xml is a symlink to a file in the
           # nix store, and sometimes it's in a symlink to a directory in the
-          # nix store. I don't know an elegant way to handle both cases, so we
-          # do this grossness.
-          # I don't know why things are different: seems to be the hydra built
-          # unwrapped kodi vs locally built? IDK.
+          # nix store. I don't know why this seems to happen, nor do I know an
+          # elegant way to handle both cases, so we do this grossness.
 
-          # Convert peripherals.xml to a real file, rather than a symlink to the nix store.
-          cp --remove-destination --no-preserve=mode $(readlink $out/share/kodi/system/peripherals.xml) $out/share/kodi/system/peripherals.xml
+          if [ -L $out/share/kodi/system ]; then
+            # We need peripherals.xml to be mutable, but it's inside a symlink to
+            # an immutable directory in the nix store. Remove that symlink and
+            # replace it with a copy of the directory it points to.
+            og_system=$(readlink $out/share/kodi/system)
+            rm $out/share/kodi/system  # Remove the symlink.
+            cp --recursive --no-preserve=mode "$og_system" $out/share/kodi/system
+          fi
 
-          # # We need peripherals.xml to be mutable, but it's inside a symlink to
-          # # an immutable directory in the nix store. Remove that symlink and
-          # # replace it with a copy of the directory it points to.
-          # og_system=$(readlink $out/share/kodi/system)
-          # rm $out/share/kodi/system  # Remove the symlink.
-          # cp --recursive --no-preserve=mode "$og_system" $out/share/kodi/system
+          if [ -L $out/share/kodi/system/peripherals.xml ]; then
+            # Convert peripherals.xml to a real file, rather than a symlink to the nix store.
+            cp --remove-destination --no-preserve=mode $(readlink $out/share/kodi/system/peripherals.xml) $out/share/kodi/system/peripherals.xml
+          fi
 
           # Now update peripherals.xml.
           xmlstarlet ed --inplace --update "/peripherals/peripheral[@bus='cec']/setting[@key='enabled']/@value" --value "0" $out/share/kodi/system/peripherals.xml

@@ -14,6 +14,11 @@
     flake.nixosModules.email-credentials-alerts
   ];
 
+  # simple-nixos-mailserver requires you to configure a local DNSSEC validating resolver.
+  # There are a few choices, this is the one in the setup guide: <https://nixos-mailserver.readthedocs.io/en/latest/setup-guide.html>
+  services.unbound.enable = true;
+  services.resolved.enable = false;
+
   mailserver = {
     enable = true;
     x509.useACMEHost = config.mailserver.fqdn;

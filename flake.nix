@@ -78,7 +78,7 @@
     };
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-kodi-piers.url = "github:jfly/nixpkgs/staging-next-kodi-22.0";
+    nixpkgs-kodi-piers.url = "github:jfly/nixpkgs/kodi-22.0";
 
     nixvim = {
       url = "github:nix-community/nixvim";
@@ -162,23 +162,34 @@
         flakePath = ./.;
         patchSpec = {
           nixpkgs.patches = [
-            # https://nginx2root.com/
-            # https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities
             (fetchpatch {
-              name = "Nginx Security Updates";
-              url = "https://github.com/NixOS/nixpkgs/pull/589961.diff";
-              hash = "sha256-ISSXU/rsAHoHsIiqWZDRVXc3h7PsrPRH10uEMKSMV9M=";
-            })
-            (fetchpatch {
-              name = "immich: 3.4.1 -> 3.4.2";
-              url = "https://github.com/NixOS/nixpkgs/commit/c2c75e54245f168f1422df570c1427b782ce7cbd.diff";
-              hash = "sha256-h+yraw8DuoGrSpADA44rFEjSzW105ysTZdl6uY+CXug=";
+              name = "python3Packages.avahi: fix build";
+              url = "https://github.com/NixOS/nixpkgs/pull/596538.diff";
+              hash = "sha256-4osIcewpjE2dETxNQHbXtJnkAmcb3w/OrFG/SK5xoTY=";
             })
             (fetchpatch {
               name = "miniflux: add options for all secret files";
               url = "https://github.com/NixOS/nixpkgs/compare/master...jfly:miniflux-add-client-secret-files.diff";
               hash = "sha256-Kee85meB2eys26HYyxot2iSFZL8Xi+ZndH1s/TJIsR0=";
             })
+
+            # `mycli` needs `pymysql` 1.2.4.
+            (fetchpatch {
+              name = "mycli: 2.20.0 -> 2.32.0";
+              url = "https://github.com/NixOS/nixpkgs/commit/6f4edaabebe77509f76aab91916db8f926f537fd.diff";
+              hash = "sha256-9Ic7M2xTlmT6FgvSwT4TTG6teS3BrDotacD+CP3Dmfg=";
+            })
+            (fetchpatch {
+              name = "python3Packages.pymysql: 1.2.0 -> 1.2.3";
+              url = "https://github.com/NixOS/nixpkgs/commit/16dddec86f69563c856df17c3c58b6ae14d2b619.diff";
+              hash = "sha256-cpvyyUCEe4PSWe7OQAu65IkTAv7gpNKcSWko1tQoLxo=";
+            })
+            (fetchpatch {
+              name = "python3Packages.pymysql: 1.2.3 -> 1.2.4";
+              url = "https://github.com/NixOS/nixpkgs/pull/596778.diff";
+              hash = "sha256-S9e0ExKIemlWJn/ESGqOJ98TqZuQ9OQMnDawJ3SLmcU=";
+            })
+
             (fetchpatch {
               name = "nixos/actkbd: switch to Type=exec rather than forking";
               url = "https://github.com/NixOS/nixpkgs/pull/500207.diff";
@@ -187,12 +198,12 @@
             (fetchpatch {
               name = "mcg: init at 4.0.2";
               url = "https://github.com/NixOS/nixpkgs/pull/509402.diff";
-              hash = "sha256-anyIRfTLNk/4bIejSDXNJqUQfRAhX8W2hE0RhHve//Q=";
+              hash = "sha256-x+/7MqauUdLGQ3FTpcMkwLvltx1Lhrf1iFwB7A66kKY=";
             })
             (fetchpatch {
               name = "scantpaper: 3.0.11 -> 4.0.3";
               url = "https://github.com/NixOS/nixpkgs/pull/588469.diff";
-              hash = "sha256-shE8o0uZpEK0xle3m08GdWD4IkQj3Jsxri9h9hsbb54=";
+              hash = "sha256-ngrKq3RR7VmykRbWeDBqETSXDT/CxwOYSlim1PpFYmU=";
             })
 
             # Commits plucked from <https://github.com/NixOS/nixpkgs/pull/578004>,
@@ -209,13 +220,13 @@
             })
           ];
 
-          # openwrt-imagebuilder.patches = [
-          #   (fetchpatch {
-          #     name = "update hashes";
-          #     url = "https://github.com/astro/nix-openwrt-imagebuilder/compare/main...jfly:nix-openwrt-imagebuilder:update-hashes.diff";
-          #     hash = "sha256-MME9HUfM3AfiwCaacJf9K6P1QpIRbBm7fRVGseI/lZU=";
-          #   })
-          # ];
+          openwrt-imagebuilder.patches = [
+            (fetchpatch {
+              name = "update hashes";
+              url = "https://github.com/astro/nix-openwrt-imagebuilder/compare/main...jfly:nix-openwrt-imagebuilder:update-hashes.diff";
+              hash = "sha256-t9EE4k0FjtRijrRPlRCwXjaIY8SaISG3xCW+UUc8Z6U=";
+            })
+          ];
 
           clan-core.patches = [
             # We need to allow vars definitions to differ across machines.
@@ -243,7 +254,7 @@
           ];
 
           simple-nixos-mailserver.patches = [
-            ./patches/simple-nixos-mailserver/fix-configurePostfix-warning.patch
+            ./patches/simple-nixos-mailserver/fix-mailserverRelease.patch
           ];
         };
       };
