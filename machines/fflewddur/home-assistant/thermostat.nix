@@ -22,11 +22,11 @@ in
         target_sensor = "sensor.snow_therm_target";
       }
       {
-        unique_id = "laundry_therm";
+        unique_id = "nursery_therm";
         platform = "generic_thermostat";
-        name = "Laundry Therm";
-        heater = "switch.laundry_room_outlet";
-        target_sensor = "sensor.laundry_room_weather_temperature";
+        name = "Nursery Therm";
+        heater = "switch.northeast_bedroom_heater";
+        target_sensor = "sensor.northeast_bedroom_crib_weather_temperature";
       }
     ];
     template = [
