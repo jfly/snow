@@ -174,9 +174,9 @@
               hash = "sha256-thqrISLqdblRfvVIiRDZjbbwkrEUd7Q9eScwWcUl1s8=";
             })
             (fetchpatch {
-              name = "python3Packages.avahi: fix build";
-              url = "https://github.com/NixOS/nixpkgs/pull/596538.diff";
-              hash = "sha256-4osIcewpjE2dETxNQHbXtJnkAmcb3w/OrFG/SK5xoTY=";
+              name = "nixos/netboot: fix build";
+              url = "https://github.com/NixOS/nixpkgs/pull/603137.diff";
+              hash = "sha256-Nj9a00+GmXNni8h/mhmWXGPfIgRxyWxLLDLqCNZo/1A=";
             })
             (fetchpatch {
               name = "miniflux: add options for all secret files";
@@ -262,10 +262,6 @@
           flake-parts.patches = [
             # Workaround for <https://github.com/hercules-ci/flake-parts/issues/299>
             ./patches/flake-parts/add-key-to-nixosModules.patch
-          ];
-
-          simple-nixos-mailserver.patches = [
-            ./patches/simple-nixos-mailserver/fix-mailserverRelease.patch
           ];
         };
       };

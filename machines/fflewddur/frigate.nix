@@ -85,4 +85,17 @@ in
       persist = true;
     };
   };
+
+  # Workaround for <https://github.com/NixOS/nixpkgs/issues/602552>
+  nixpkgs.overlays = [
+    (final: prev: {
+      python313Packages = prev.python313Packages.overrideScope (
+        final: prev: {
+          keras = prev.keras.overrideAttrs (oldAttrs: {
+            doInstallCheck = false;
+          });
+        }
+      );
+    })
+  ];
 }
