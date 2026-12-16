@@ -47,6 +47,7 @@ inputs'.nixvim.legacyPackages.makeNixvimWithModule {
       ./notifications.nix
       ./completion
       ./fuzzy-find.nix
+      ./openscad.nix
     ]
     ++ lib.optionals full [
       ./lsp.nix

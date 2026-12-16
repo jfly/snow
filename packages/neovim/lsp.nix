@@ -94,4 +94,7 @@
 
   # Haskell
   lsp.servers.hls.enable = true;
+
+  # OpenSCAD
+  lsp.servers.openscad_lsp.enable = true;
 }
