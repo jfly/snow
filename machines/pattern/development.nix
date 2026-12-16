@@ -1,5 +1,6 @@
 {
   flake',
+  inputs',
   config,
   lib,
   pkgs,
@@ -71,6 +72,9 @@
         wrapProgram $out/bin/gh --unset GITHUB_TOKEN
       '';
     })
+
+    ### Pairing
+    inputs'.jnix.packages.shpair
     mob
 
     ### Network
