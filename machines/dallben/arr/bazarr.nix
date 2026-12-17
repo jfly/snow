@@ -15,9 +15,7 @@ in
       enable = true;
       vpnNamespace = "wg";
     };
-    unitConfig = {
-      RequiresMountsFor = "/mnt/media";
-    };
+    snow.needsMntMedia = true;
   };
 
   vpnNamespaces.wg.portMappings = [
