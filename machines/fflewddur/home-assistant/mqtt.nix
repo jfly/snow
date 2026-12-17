@@ -25,7 +25,6 @@ let
     "aragorn"
     "elfstone"
     "zigbee2mqtt"
-    "mqtt-exporter"
 
     ### Light switches
     # See

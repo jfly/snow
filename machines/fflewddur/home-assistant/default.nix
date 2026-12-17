@@ -11,6 +11,7 @@ in
     ./postgresql.nix
     ./mqtt.nix
     ./zigbee2mqtt.nix
+    ./prometheus.nix
     ./thermostat.nix
   ];
 

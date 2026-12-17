@@ -11,13 +11,11 @@ in
     ./scrapers/zfs.nix
     ./scrapers/node.nix
     ./scrapers/smartctl.nix
+    ./scrapers/hass.nix
     ./scrapers/zrepl.nix
     # Blackbox is unique: we run the exporter and the corresponding scraper on
     # only this node.
     ./blackbox.nix
-    # mqtt-exporter is also unique: we run the exporter and the corresponding
-    # scraper on only this node.
-    ./mqtt-exporter.nix
     # mullvad-exporter is also unique: we run the exporter and the corresponding
     # scraper on only this node.
     ./mullvad-exporter.nix
