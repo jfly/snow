@@ -162,6 +162,17 @@
         flakePath = ./.;
         patchSpec = {
           nixpkgs.patches = [
+            # Fixes CVE-2026-151084 (RCE in immich)
+            (fetchpatch {
+              name = "exiftool: 13.60 -> 13.68";
+              url = "https://github.com/NixOS/nixpkgs/commit/09dc63daaa2c3f5e96acefafb2203d287b7b958b.diff";
+              hash = "sha256-TTcjkA8ReXR62/L+APAG0kMv0dmTXgheOqsxIa9GqHc=";
+            })
+            (fetchpatch {
+              name = "immich: 3.4.2 -> 3.4.3";
+              url = "https://github.com/NixOS/nixpkgs/commit/c3d234610b4b5505380ea0b3774f5953793c0831.diff";
+              hash = "sha256-thqrISLqdblRfvVIiRDZjbbwkrEUd7Q9eScwWcUl1s8=";
+            })
             (fetchpatch {
               name = "python3Packages.avahi: fix build";
               url = "https://github.com/NixOS/nixpkgs/pull/596538.diff";

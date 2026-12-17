@@ -6,15 +6,7 @@
 {
   services.immich = {
     enable = true;
-    package = pkgs.immich.overrideAttrs (oldAttrs: {
-      patches = oldAttrs.patches or [ ] ++ [
-        (pkgs.fetchpatch {
-          name = "fix: prometheus exporter listening";
-          url = "https://github.com/immich-app/immich/commit/8ea5ac188bd2d701d4d42447fb1928b32e32371f.patch";
-          hash = "sha256-Hy13BawDvPe4y5+OBPqcmbgVf8VuDR6OMiKRTz40wVA=";
-        })
-      ];
-    });
+    package = pkgs.immich;
     port = 2283;
     environment = {
       # Enable Prometheus metrics endpoints.
