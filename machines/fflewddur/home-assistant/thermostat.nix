@@ -26,7 +26,7 @@ in
         platform = "generic_thermostat";
         name = "Nursery Therm";
         heater = "switch.northeast_bedroom_heater";
-        target_sensor = "sensor.northeast_bedroom_crib_weather_temperature";
+        target_sensor = "sensor.northeast_bedroom_weather_temperature";
       }
     ];
     template = [
