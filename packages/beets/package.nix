@@ -17,7 +17,6 @@ let
       "duplicates"
       "embedart"
       "fetchart"
-      "fetchartist"
       "mbsync"
       "missing"
       "unimported"
@@ -39,11 +38,6 @@ let
     fetchart = {
       auto = "yes";
       sources = "filesystem coverart itunes amazon albumart";
-    };
-
-    fetchartist = {
-      # This is for compatibility with Navidrome: https://github.com/navidrome/navidrome/issues/394
-      filename = "artist";
     };
 
     badfiles = {
@@ -69,14 +63,7 @@ in
 symlinkJoin {
   name = "beets";
   paths = [
-    (pkgs.python3.pkgs.beets.override {
-      pluginOverrides = {
-        fetchartist = {
-          enable = true;
-          propagatedBuildInputs = [ (pkgs.callPackage ./beets-fetchartist.nix { }) ];
-        };
-      };
-    })
+    pkgs.python3.pkgs.beets
   ];
 
   buildInputs = [ makeWrapper ];
