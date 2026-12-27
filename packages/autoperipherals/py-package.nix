@@ -2,6 +2,7 @@
   flake',
   pkgs,
   callPackage,
+  pyprojectVersionPatchHook,
   buildPythonApplication,
   setuptools,
   pydantic,
@@ -31,6 +32,7 @@ buildPythonApplication {
 
   nativeBuildInputs = [
     setuptools
+    pyprojectVersionPatchHook
   ];
   propagatedBuildInputs = [
     click

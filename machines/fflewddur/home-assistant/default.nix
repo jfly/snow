@@ -136,7 +136,6 @@ in
       haReverseProxy = {
         proxyPass = "http://[::1]:8123";
         nginxExtraConfig = ''
-          proxy_buffering off;
           client_max_body_size 1024M;
         '';
       };

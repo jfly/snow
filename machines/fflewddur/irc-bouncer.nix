@@ -52,7 +52,7 @@ in
   # Note that we use nginx to generate a cert because nginx is capable
   # of passing the "host a file" HTTP challenge.
   snow.services.irc.nginxExtraConfig = ''
-    add_header Content-Type text/plain;
+    default_type text/plain;
     return 200 "There's a Soju IRC bouncer here at :${toString ports.ircTls}";
   '';
   security.acme.certs.${services.irc.fqdn}.reloadServices = [ config.systemd.services.soju.name ];

@@ -162,45 +162,54 @@
         flakePath = ./.;
         patchSpec = {
           nixpkgs.patches = [
-            # Fixes CVE-2026-151084 (RCE in immich)
             (fetchpatch {
-              name = "exiftool: 13.60 -> 13.68";
-              url = "https://github.com/NixOS/nixpkgs/commit/09dc63daaa2c3f5e96acefafb2203d287b7b958b.diff";
-              hash = "sha256-TTcjkA8ReXR62/L+APAG0kMv0dmTXgheOqsxIa9GqHc=";
+              name = "nixos/nginx: change the priority of services.nginx.checkConfig.skips to be more likely to merge";
+              url = "https://github.com/NixOS/nixpkgs/pull/608178.diff";
+              hash = "sha256-psKbXNgosICTat57K3DLnUFtHAOEa4TlkAMx3ZERl5Y=";
             })
             (fetchpatch {
-              name = "immich: 3.4.2 -> 3.4.3";
-              url = "https://github.com/NixOS/nixpkgs/commit/c3d234610b4b5505380ea0b3774f5953793c0831.diff";
-              hash = "sha256-thqrISLqdblRfvVIiRDZjbbwkrEUd7Q9eScwWcUl1s8=";
+              name = "nixos/nginx: do not add add proxyWebsockets unless we're actually proxy passing";
+              url = "https://github.com/NixOS/nixpkgs/pull/608199.diff";
+              hash = "sha256-yEjG7qWE4raCyPEnjwUrkePP/rELWhsLEuNYJnMFg3Y=";
+            })
+
+            (fetchpatch {
+              name = "vue-language-server: 3.3.14 -> 3.4.3";
+              url = "https://github.com/NixOS/nixpkgs/commit/8ff945bad9877925e514ca5475a9866b07f85969.diff";
+              hash = "sha256-Vjy4Jlxfb9NsfbCsapW888kzpdBSJGbDr3bTw4vI8aE=";
             })
             (fetchpatch {
-              name = "nixos/netboot: fix build";
-              url = "https://github.com/NixOS/nixpkgs/pull/603137.diff";
-              hash = "sha256-Nj9a00+GmXNni8h/mhmWXGPfIgRxyWxLLDLqCNZo/1A=";
+              name = "vue-language-server: 3.4.3 -> 3.4.4, remove pnpm_11.27.0 pin, fix build";
+              url = "https://github.com/NixOS/nixpkgs/pull/607459.diff";
+              hash = "sha256-GmGEUHT5niSnxhGRZhaowOzGEW2HooeAUBhGJd0T8vI=";
+            })
+
+            (fetchpatch {
+              name = "q-text-as-data: skip python metadata check";
+              url = "https://github.com/NixOS/nixpkgs/pull/608149.diff";
+              hash = "sha256-U2UEgX1XzeM3xWQi8PjV9bCbZIszyCQ0TeSQbeA2gOo=";
+            })
+            (fetchpatch {
+              name = "python3Packages.discogs-client: fix pname";
+              url = "https://github.com/NixOS/nixpkgs/commit/fc0762c1410d0685551726870dd4cd5889f17bd4.diff";
+              hash = "sha256-EiTTjLWt8AgDwhyKvC2yYbdl88UioApuhPRUFYZDePs=";
+            })
+            (fetchpatch {
+              name = "python3Packages.pykeepass: fix tests with pyotp 2.12";
+              url = "https://github.com/NixOS/nixpkgs/commit/7eb103771ed566f3812a782eeb6de97e84bacb09.diff";
+              hash = "sha256-Xrxj1IHUbH5ZHDuPfLCgJXnbjYcXOL9xSQrWj3yzcH8=";
+            })
+
+            (fetchpatch {
+              name = "inkscape-extensions.silhouette: fix build";
+              url = "https://github.com/NixOS/nixpkgs/pull/607960.diff";
+              hash = "sha256-8JYplF2YvBAs5jK3xS54Z0uVmxFlUZ+mtK8qaMIHhao=";
             })
             (fetchpatch {
               name = "miniflux: add options for all secret files";
               url = "https://github.com/NixOS/nixpkgs/compare/master...jfly:miniflux-add-client-secret-files.diff";
               hash = "sha256-Kee85meB2eys26HYyxot2iSFZL8Xi+ZndH1s/TJIsR0=";
             })
-
-            # `mycli` needs `pymysql` 1.2.4.
-            (fetchpatch {
-              name = "mycli: 2.20.0 -> 2.32.0";
-              url = "https://github.com/NixOS/nixpkgs/commit/6f4edaabebe77509f76aab91916db8f926f537fd.diff";
-              hash = "sha256-9Ic7M2xTlmT6FgvSwT4TTG6teS3BrDotacD+CP3Dmfg=";
-            })
-            (fetchpatch {
-              name = "python3Packages.pymysql: 1.2.0 -> 1.2.3";
-              url = "https://github.com/NixOS/nixpkgs/commit/16dddec86f69563c856df17c3c58b6ae14d2b619.diff";
-              hash = "sha256-cpvyyUCEe4PSWe7OQAu65IkTAv7gpNKcSWko1tQoLxo=";
-            })
-            (fetchpatch {
-              name = "python3Packages.pymysql: 1.2.3 -> 1.2.4";
-              url = "https://github.com/NixOS/nixpkgs/pull/596778.diff";
-              hash = "sha256-S9e0ExKIemlWJn/ESGqOJ98TqZuQ9OQMnDawJ3SLmcU=";
-            })
-
             (fetchpatch {
               name = "nixos/actkbd: switch to Type=exec rather than forking";
               url = "https://github.com/NixOS/nixpkgs/pull/500207.diff";
@@ -209,25 +218,12 @@
             (fetchpatch {
               name = "mcg: init at 4.0.2";
               url = "https://github.com/NixOS/nixpkgs/pull/509402.diff";
-              hash = "sha256-x+/7MqauUdLGQ3FTpcMkwLvltx1Lhrf1iFwB7A66kKY=";
+              hash = "sha256-yybBJ6IQvHGi6qiszrt7U+05qKtwlux7adM3VXX9EcI=";
             })
             (fetchpatch {
               name = "scantpaper: 3.0.11 -> 4.0.3";
               url = "https://github.com/NixOS/nixpkgs/pull/588469.diff";
-              hash = "sha256-ngrKq3RR7VmykRbWeDBqETSXDT/CxwOYSlim1PpFYmU=";
-            })
-
-            # Commits plucked from <https://github.com/NixOS/nixpkgs/pull/578004>,
-            # which fixes the build of the sysdig kernel module.
-            (fetchpatch {
-              name = "linuxPackages.kernelModuleInstallHook: add setup hook";
-              url = "https://github.com/B4dM4n/nixpkgs/commit/a537398caef0e5cf99f47a26ef45ef0a97408907.diff";
-              hash = "sha256-Lx0lQcMTURVEozXJyx12yQhkoNjY8D4pYFXG5Fb+ac4=";
-            })
-            (fetchpatch {
-              name = "sysdig: install kernel module via kernelModuleInstallHook";
-              url = "https://github.com/B4dM4n/nixpkgs/commit/aee1406fb846423c77a0b1b760033ce0fb867113.diff";
-              hash = "sha256-DDsDY/yInLy1j35JR8evHHF8DVMUYIrdrHqD6pRCq5Q=";
+              hash = "sha256-ZdMPLO9UhRdpR/w9sGoNYnR/wXUoctYAGlDYaUUATkg=";
             })
           ];
 

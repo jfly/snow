@@ -61,7 +61,7 @@
       enableACME = true;
       locations."/" = {
         extraConfig = ''
-          add_header Content-Type text/plain;
+          default_type text/plain;
           return 200 "Welcome";
         '';
       };

@@ -1,4 +1,5 @@
 {
+  lib,
   inputs',
   flake,
   flake',
@@ -47,32 +48,31 @@ in
     };
   };
 
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = [
     ### sd (script directory)
     flake'.packages.sd
 
     ### Explore filesystem
-    file
-    tree
+    pkgs.file
+    pkgs.tree
     flake'.packages.src-report
     inputs'.devshell-init.packages.default
 
     ### Misc utils
-    q
-    psmisc # provides pstree
+    pkgs.psmisc # provides pstree
     flake'.packages.childpids
-    acpi # check laptop battery
-    pwgen
-    htop
-    moreutils # vidir
+    pkgs.acpi # check laptop battery
+    pkgs.pwgen
+    pkgs.htop
+    pkgs.moreutils # vidir
     shtuff
-    rbw # Bitwarden client
-    pinentry-curses # rbw needs a `pinentry` implementation
+    pkgs.rbw # Bitwarden client
+    pkgs.pinentry-curses # rbw needs a `pinentry` implementation
 
     ### data graphing
     (pkgs.writeShellScriptBin "qcsv" ''
-      exec ${q-text-as-data}/bin/q "$@"
+      exec ${lib.getExe pkgs.q-text-as-data} "$@"
     '')
-    smag
+    pkgs.smag
   ];
 }

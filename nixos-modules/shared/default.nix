@@ -120,7 +120,7 @@ in
     };
 
     snow.services.${config.networking.hostName}.nginxExtraConfig = ''
-      add_header Content-Type text/plain;
+      default_type text/plain;
       return 200 "Welcome to ${config.snow.services.${config.networking.hostName}.fqdn}!";
     '';
 

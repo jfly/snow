@@ -217,6 +217,13 @@ in
       enable = true;
       recommendedProxySettings = true;
 
+      # To avoid <https://gixy.io/plugins/stale_dns_cache/>,
+      # nginx needs a DNS resolver configured.
+      resolver.addresses = [
+        "127.0.0.1"
+        "[::1]"
+      ];
+
       virtualHosts = lib.mkMerge (
         map (
           service:

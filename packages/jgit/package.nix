@@ -1,13 +1,14 @@
-{ pkgs }:
+{ python3Packages }:
 
-with pkgs.python3Packages;
-buildPythonApplication {
+python3Packages.buildPythonApplication {
   pname = "jgit";
   version = "1.0";
   format = "pyproject";
 
   src = ./.;
-  nativeBuildInputs = [ setuptools ];
-  nativeCheckInputs = [ pytest ];
-  checkPhase = "pytest";
+  nativeBuildInputs = [
+    python3Packages.setuptools
+    python3Packages.pytestCheckHook
+    python3Packages.pyprojectVersionPatchHook
+  ];
 }

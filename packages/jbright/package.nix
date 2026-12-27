@@ -1,27 +1,37 @@
-{ pkgs }:
+{
+  lib,
+  symlinkJoin,
+  makeWrapper,
+  python3Packages,
+  brightnessctl,
+  libnotify,
+}:
 
 let
   jbright =
-    with pkgs.python3Packages;
+    with python3Packages;
     buildPythonApplication {
       pname = "jbright";
       version = "1.0";
       format = "pyproject";
 
-      nativeBuildInputs = [ setuptools ];
+      nativeBuildInputs = [
+        setuptools
+        pyprojectVersionPatchHook
+      ];
       src = ./.;
     };
 in
-pkgs.symlinkJoin {
+symlinkJoin {
   name = "jbright";
   paths = [ jbright ];
-  buildInputs = [ pkgs.makeWrapper ];
+  buildInputs = [ makeWrapper ];
   postBuild = ''
     wrapProgram $out/bin/jbright \
       --prefix PATH : ${
-        pkgs.lib.makeBinPath [
-          pkgs.brightnessctl
-          pkgs.libnotify
+        lib.makeBinPath [
+          brightnessctl
+          libnotify
         ]
       }
   '';

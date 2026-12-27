@@ -1,25 +1,33 @@
-{ pkgs }:
+{
+  pkgs,
+  python3Packages,
+  makeWrapper,
+  lib,
+}:
 
 let
   jvol =
-    with pkgs.python3Packages;
+    with python3Packages;
     buildPythonApplication {
       pname = "jvol";
       version = "1.0";
       format = "pyproject";
 
-      nativeBuildInputs = [ setuptools ];
+      nativeBuildInputs = [
+        setuptools
+        pyprojectVersionPatchHook
+      ];
       src = ./.;
     };
 in
 pkgs.symlinkJoin {
   name = "jvol";
   paths = [ jvol ];
-  buildInputs = [ pkgs.makeWrapper ];
+  buildInputs = [ makeWrapper ];
   postBuild = ''
     wrapProgram $out/bin/jvol \
       --prefix PATH : ${
-        pkgs.lib.makeBinPath [
+        lib.makeBinPath [
           pkgs.pamixer
           pkgs.libnotify
         ]

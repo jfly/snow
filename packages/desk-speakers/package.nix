@@ -1,15 +1,17 @@
-{ pkgs }:
+{ python3Packages }:
 
-with pkgs.python3Packages;
-buildPythonApplication {
+python3Packages.buildPythonApplication {
   pname = "desk-speakers";
   version = "1.0";
   format = "pyproject";
 
   src = ./.;
-  nativeBuildInputs = [ setuptools ];
+  nativeBuildInputs = [
+    python3Packages.setuptools
+    python3Packages.pyprojectVersionPatchHook
+  ];
   propagatedBuildInputs = [
-    pulsectl
-    dbus-python
+    python3Packages.pulsectl
+    python3Packages.dbus-python
   ];
 }
