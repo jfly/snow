@@ -168,6 +168,11 @@
               hash = "sha256-psKbXNgosICTat57K3DLnUFtHAOEa4TlkAMx3ZERl5Y=";
             })
             (fetchpatch {
+              name = "home-assistant-custom-lovelace-modules.restriction-card: 1.2.19 -> 2.1.0";
+              url = "https://github.com/NixOS/nixpkgs/pull/608329.diff";
+              hash = "sha256-ZABEawFgu/FijtTFzQa0jfp2HiIxxija4HgdhJVgvz4=";
+            })
+            (fetchpatch {
               name = "nixos/nginx: do not add add proxyWebsockets unless we're actually proxy passing";
               url = "https://github.com/NixOS/nixpkgs/pull/608199.diff";
               hash = "sha256-yEjG7qWE4raCyPEnjwUrkePP/rELWhsLEuNYJnMFg3Y=";
