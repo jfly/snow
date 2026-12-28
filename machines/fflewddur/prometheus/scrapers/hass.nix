@@ -53,7 +53,7 @@ in
                   # Other devices report in very infrequently, or just don't
                   # matter all that much. Feel free to expand this, or add more
                   # alerting for other critical devices.
-                  expr = ''time() - hass_last_updated_time_seconds{entity=~`sensor\..*_weather_temperature`} > 3h'';
+                  expr = ''time() - hass_last_updated_time_seconds{entity=~`sensor\..*_weather_temperature`} > 6h'';
                   labels.severity = "urgent";
                   annotations.summary = "Have not received an update from {{ $labels.friendly_name }} in a while";
                 }
