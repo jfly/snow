@@ -101,7 +101,7 @@ in
                 { expect = "^220"; }
                 { starttls = true; }
                 { send = "EHLO prober\r"; }
-                { expect = "^250-AUTH"; }
+                { expect = "^250"; }
                 { send = "QUIT\r"; }
               ];
             };
