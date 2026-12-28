@@ -1025,22 +1025,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-kodi-piers": {
-      "locked": {
-        "lastModified": 1798334743,
-        "narHash": "sha256-A3sCJ+p3NeGUFesR1h67nURSJhZ+KkwcNsN3YPVaJrY=",
-        "owner": "jfly",
-        "repo": "nixpkgs",
-        "rev": "e436ce2586e9b436a1c483a601654ce3762eacaf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jfly",
-        "ref": "kodi-22.0",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts_6",
@@ -1371,7 +1355,6 @@
         "neovim-nightly-overlay": "neovim-nightly-overlay",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-kodi-piers": "nixpkgs-kodi-piers",
         "nixvim": "nixvim",
         "on-air": "on-air",
         "openwrt-imagebuilder": "openwrt-imagebuilder",

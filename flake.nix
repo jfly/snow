@@ -78,7 +78,6 @@
     };
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-kodi-piers.url = "github:jfly/nixpkgs/kodi-22.0";
 
     nixvim = {
       url = "github:nix-community/nixvim";
@@ -229,6 +228,11 @@
               name = "scantpaper: 3.0.11 -> 4.0.3";
               url = "https://github.com/NixOS/nixpkgs/pull/588469.diff";
               hash = "sha256-ZdMPLO9UhRdpR/w9sGoNYnR/wXUoctYAGlDYaUUATkg=";
+            })
+            (fetchpatch {
+              name = "kodi: 21.2 -> 22.0";
+              url = "https://github.com/NixOS/nixpkgs/pull/592915.diff";
+              hash = "sha256-4aLiVwKs9ddLRyP9ItrHy0lB+0Pm31ZKO6R3Fd8/MVQ=";
             })
           ];
 

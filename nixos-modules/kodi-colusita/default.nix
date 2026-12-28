@@ -1,5 +1,4 @@
 {
-  inputs',
   config,
   lib,
   pkgs,
@@ -101,7 +100,7 @@ in
 
     package = mkOption {
       type = types.package;
-      default = inputs'.nixpkgs-kodi-piers.legacyPackages.kodi;
+      default = pkgs.kodi;
       readOnly = true;
     };
 
