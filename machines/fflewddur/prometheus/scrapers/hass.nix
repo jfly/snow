@@ -58,6 +58,16 @@ in
                   annotations.summary = "Have not received an update from {{ $labels.friendly_name }} in a while";
                 }
                 {
+                  alert = "TemperatureDiscrepancyInNursery";
+                  # We currently only monitor "weather" devices, as they're important for our house thermostat.
+                  # Other devices report in very infrequently, or just don't
+                  # matter all that much. Feel free to expand this, or add more
+                  # alerting for other critical devices.
+                  expr = ''1.8 * abs(hass_sensor_temperature_celsius{entity="sensor.northeast_bedroom_weather_temperature"} - on(domain) hass_sensor_temperature_celsius{entity="sensor.northeast_bedroom_crib_weather_temperature"}) > 2.5'';
+                  labels.severity = "urgent";
+                  annotations.summary = "There's a discrepancy between the temperature sensors in the nursery";
+                }
+                {
                   alert = "ChestFreezerTooWarm";
                   # Alert if the freezer goes above 5 Fahrenheit.
                   expr = ''1.8 * hass_sensor_temperature_celsius{entity="sensor.freezer_weather_temperature"} + 32 > 5'';
