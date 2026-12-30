@@ -6,6 +6,7 @@
     port = 5580;
     extraArgs = [
       "--ble-proxy"
+      "--enable-time-sync"
       # "--log-level=debug"
     ];
   };
